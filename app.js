@@ -60,7 +60,7 @@ app.get('/todos/completed', (req, res) => {
 });
 
 app.get('/todos/active', (req, res) => {
-  const active = todos.filter((t) => t.completed(false));
+  const active = todos.filter((t) => !t.completed);
   res.json(active); // Custom Read!
 });
 
