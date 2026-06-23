@@ -64,6 +64,15 @@ app.delete('/todos/:id', (req, res) => {
   res.status(204).send("Todo is successful deleted"); // Silent success
 });
 
+app.get('/todos/completed', (req, res) => {
+  const completed = todos.filter((t) => t.completed);
+  res.json(completed); // Custom Read!
+});
+
+app.get('/todos/active', (req, res) => {
+  const active = todos.filter((t) => t.completed(false));
+  res.json(active); // Custom Read!
+});
 
 app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Server error!' });
